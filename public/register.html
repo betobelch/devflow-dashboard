@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevFlow - Criar Conta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">DevFlow</span>
+        </div>
+        <p class="auth-subtitle">Crie sua conta gratuita</p>
+      </div>
+
+      <form id="registerForm" class="auth-form">
+        <div class="form-group">
+          <label for="name">Nome completo</label>
+          <input type="text" id="name" required placeholder="Seu nome">
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" required placeholder="seu@email.com">
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="password" required placeholder="Mínimo 8 caracteres" minlength="8">
+            <button type="button" class="toggle-password" id="togglePassword">
+              <span class="eye-icon">👁️</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirmar senha</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="confirmPassword" required placeholder="Repita a senha">
+            <button type="button" class="toggle-password" id="toggleConfirmPassword">
+              <span class="eye-icon">👁️</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="terms" required>
+            <span class="checkmark"></span>
+            Aceito os <a href="#">termos de uso</a> e <a href="#">política de privacidade</a>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary btn-block">
+          Criar conta
+        </button>
+
+        <div class="auth-divider">
+          <span>ou continue com</span>
+        </div>
+
+        <div class="social-buttons">
+          <button type="button" class="btn-social">
+            <span>🔗</span> GitHub
+          </button>
+          <button type="button" class="btn-social">
+            <span>🌐</span> Google
+          </button>
+        </div>
+      </form>
+
+      <p class="auth-footer">
+        Já tem uma conta? <a href="login.html">Fazer login</a>
+      </p>
+    </div>
+
+    <div class="auth-visual">
+      <div class="visual-content">
+        <h2>Junte-se a milhares de desenvolvedores</h2>
+        <p>Comece a organizar seus projetos hoje mesmo e aumente sua produtividade.</p>
+        <div class="visual-features">
+          <div class="feature-item">
+            <span class="feature-icon">🚀</span>
+            <span>Configuração rápida</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🔒</span>
+            <span>Dados seguros</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">💰</span>
+            <span>Gratuito para sempre</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevFlow - Configurações</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">DevFlow</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item" data-page="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a href="projects.html" class="nav-item" data-page="projects">
+          <span class="nav-icon">📁</span>
+          <span class="nav-text">Projects</span>
+        </a>
+        <a href="tasks.html" class="nav-item" data-page="tasks">
+          <span class="nav-icon">✅</span>
+          <span class="nav-text">Tasks</span>
+        </a>
+        <a href="settings.html" class="nav-item active" data-page="settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">Settings</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logoutBtn">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-text">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle">☰</button>
+          <h1 class="page-title">Configurações</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="notification-btn" id="notificationBtn">
+            🔔
+            <span class="notification-badge">0</span>
+          </button>
+          <div class="user-info">
+            <span class="user-name">Dev User</span>
+            <div class="user-avatar">DU</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Settings Content -->
+      <div class="content">
+        <div class="settings-container">
+          <!-- Settings Navigation -->
+          <div class="settings-nav">
+            <button class="settings-nav-item active" data-section="profile">
+              <span class="settings-nav-icon">👤</span>
+              <span>Perfil</span>
+            </button>
+            <button class="settings-nav-item" data-section="appearance">
+              <span class="settings-nav-icon">🎨</span>
+              <span>Aparência</span>
+            </button>
+            <button class="settings-nav-item" data-section="notifications">
+              <span class="settings-nav-icon">🔔</span>
+              <span>Notificações</span>
+            </button>
+            <button class="settings-nav-item" data-section="security">
+              <span class="settings-nav-icon">🔒</span>
+              <span>Segurança</span>
+            </button>
+            <button class="settings-nav-item" data-section="data">
+              <span class="settings-nav-icon">💾</span>
+              <span>Dados</span>
+            </button>
+          </div>
+
+          <!-- Settings Content -->
+          <div class="settings-content">
+            <!-- Profile Section -->
+            <div class="settings-section active" id="profile-section">
+              <div class="section-title">
+                <h2>Perfil</h2>
+                <p>Gerencie suas informações pessoais</p>
+              </div>
+              
+              <div class="profile-header">
+                  <div class="profile-avatar-large">
+                    <div class="avatar-container">
+                      <img id="profileAvatarImg" class="profile-avatar-img" src="" alt="Foto de perfil" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                      <div id="profileAvatarPlaceholder" class="avatar-placeholder">DU</div>
+                    </div>
+                    <input type="file" id="avatarUpload" accept="image/*" hidden>
+                    <button class="change-avatar-btn" id="changeAvatarBtn" onclick="document.getElementById('avatarUpload').click()">📷</button>
+                  </div>
+                <div class="profile-info">
+                  <h3 id="displayName">Dev User</h3>
+                  <p id="displayEmail">dev@example.com</p>
+                </div>
+              </div>
+
+              <form id="profileForm" class="settings-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="firstName">Nome</label>
+                    <input type="text" id="firstName" value="Dev">
+                  </div>
+                  <div class="form-group">
+                    <label for="lastName">Sobrenome</label>
+                    <input type="text" id="lastName" value="User">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="email">E-mail</label>
+                  <input type="email" id="email" value="dev@example.com">
+                </div>
+                <div class="form-group">
+                  <label for="bio">Bio</label>
+                  <textarea id="bio" rows="3" placeholder="Conte um pouco sobre você..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="role">Cargo</label>
+                  <input type="text" id="role" placeholder="Ex: Desenvolvedor Full Stack">
+                </div>
+                <div class="form-actions-left">
+                  <button type="submit" class="btn-primary">Salvar Alterações</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Appearance Section -->
+            <div class="settings-section" id="appearance-section">
+              <div class="section-title">
+                <h2>Aparência</h2>
+                <p>Personalize a aparência do aplicativo</p>
+              </div>
+
+              <div class="settings-form">
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <h4>Tema</h4>
+                    <p>Escolha o tema de cores do aplicativo</p>
+                  </div>
+                  <div class="theme-selector">
+                    <button class="theme-option active" data-theme="dark">
+                      <span class="theme-preview dark-preview"></span>
+                      <span>Escuro</span>
+                    </button>
+                    <button class="theme-option" data-theme="light">
+                      <span class="theme-preview light-preview"></span>
+                      <span>Claro</span>
+                    </button>
+                    <button class="theme-option" data-theme="system">
+                      <span class="theme-preview system-preview"></span>
+                      <span>Sistema</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <h4>Cor de Destaque</h4>
+                    <p>Escolha a cor principal do aplicativo</p>
+                  </div>
+                  <div class="accent-colors">
+                    <button class="accent-option active" data-accent="#6366f1" style="background: #6366f1;"></button>
+                    <button class="accent-option" data-accent="#22c55e" style="background: #22c55e;"></button>
+                    <button class="accent-option" data-accent="#3b82f6" style="background: #3b82f6;"></button>
+                    <button class="accent-option" data-accent="#f59e0b" style="background: #f59e0b;"></button>
+                    <button class="accent-option" data-accent="#ec4899" style="background: #ec4899;"></button>
+                    <button class="accent-option" data-accent="#8b5cf6" style="background: #8b5cf6;"></button>
+                  </div>
+                </div>
+
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <h4>Sidebar Compacta</h4>
+                    <p>Mostrar apenas ícones na sidebar</p>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="compactSidebar">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <h4>Animações</h4>
+                    <p>Habilitar animações e transições</p>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="animations" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notifications Section -->
+            <div class="settings-section" id="notifications-section">
+              <div class="section-title">
+                <h2>Notificações</h2>
+                <p>Configure suas preferências de notificação</p>
+              </div>
+
+              <div class="settings-form">
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <h4>Notificações por E-mail</h4>
+                    <p>Receber notificações importantes por e-mail</p>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="emailNotifications" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <h4>Notificações Push</h4>
+                    <p>Receber notificações push no navegador</p>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="pushNotifications">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <h4>Lembrete de Tarefas</h4>
+                    <p>Ser notificado sobre tarefas próximas do prazo</p>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="taskReminders" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <h4>Resumo Semanal</h4>
+                    <p>Receber um resumo semanal de atividades</p>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="weeklyDigest" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <h4>Sons de Notificação</h4>
+                    <p>Reproduzir som ao receber notificações</p>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="notificationSounds">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Security Section -->
+            <div class="settings-section" id="security-section">
+              <div class="section-title">
+                <h2>Segurança</h2>
+                <p>Gerencie a segurança da sua conta</p>
+              </div>
+
+              <div class="settings-form">
+                <div class="security-card">
+                  <div class="security-icon">🔐</div>
+                  <div class="security-info">
+                    <h4>Alterar Senha</h4>
+                    <p>Última alteração: Há 30 dias</p>
+                  </div>
+                  <button class="btn-secondary" id="changePasswordBtn">Alterar</button>
+                </div>
+
+                <div class="security-card">
+                  <div class="security-icon">📱</div>
+                  <div class="security-info">
+                    <h4>Autenticação em Dois Fatores</h4>
+                    <p>Adicione uma camada extra de segurança</p>
+                  </div>
+                  <button class="btn-secondary" id="enable2FABtn">Ativar</button>
+                </div>
+
+                <div class="security-card">
+                  <div class="security-icon">📋</div>
+                  <div class="security-info">
+                    <h4>Sessões Ativas</h4>
+                    <p>2 dispositivos conectados</p>
+                  </div>
+                  <button class="btn-secondary" id="viewSessionsBtn">Gerenciar</button>
+                </div>
+
+                <div class="security-card danger">
+                  <div class="security-icon">⚠️</div>
+                  <div class="security-info">
+                    <h4>Excluir Conta</h4>
+                    <p>Excluir permanentemente sua conta e dados</p>
+                  </div>
+                  <button class="btn-danger" id="deleteAccountBtn">Excluir</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Data Section -->
+            <div class="settings-section" id="data-section">
+              <div class="section-title">
+                <h2>Dados</h2>
+                <p>Gerencie seus dados e backup</p>
+              </div>
+
+              <div class="settings-form">
+                <div class="data-card">
+                  <div class="data-icon">📥</div>
+                  <div class="data-info">
+                    <h4>Exportar Dados</h4>
+                    <p>Baixe todos os seus projetos e tarefas em formato JSON</p>
+                  </div>
+                  <button class="btn-secondary" id="exportDataBtn">Exportar</button>
+                </div>
+
+                <div class="data-card">
+                  <div class="data-icon">📤</div>
+                  <div class="data-info">
+                    <h4>Importar Dados</h4>
+                    <p>Restaure seus dados a partir de um arquivo de backup</p>
+                  </div>
+                  <button class="btn-secondary" id="importDataBtn">Importar</button>
+                  <input type="file" id="importFile" accept=".json" hidden>
+                </div>
+
+                <div class="data-card">
+                  <div class="data-icon">🔄</div>
+                  <div class="data-info">
+                    <h4>Sincronização</h4>
+                    <p>Última sincronização: Agora</p>
+                  </div>
+                  <button class="btn-secondary" id="syncDataBtn">Sincronizar</button>
+                </div>
+
+                <div class="data-card danger">
+                  <div class="data-icon">🗑️</div>
+                  <div class="data-info">
+                    <h4>Limpar Todos os Dados</h4>
+                    <p>Remove todos os projetos e tarefas permanentemente</p>
+                  </div>
+                  <button class="btn-danger" id="clearAllDataBtn">Limpar</button>
+                </div>
+
+                <div class="storage-info">
+                  <h4>Uso de Armazenamento</h4>
+                  <div class="storage-bar">
+                    <div class="storage-fill" style="width: 25%;"></div>
+                  </div>
+                  <p><span id="storageUsed">25 KB</span> de <span>5 MB</span> usados</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div class="modal" id="passwordModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Alterar Senha</h3>
+        <button class="close-btn" data-close="passwordModal">&times;</button>
+      </div>
+      <form id="passwordForm">
+        <div class="form-group">
+          <label for="currentPassword">Senha Atual</label>
+          <input type="password" id="currentPassword" required>
+        </div>
+        <div class="form-group">
+          <label for="newPassword">Nova Senha</label>
+          <input type="password" id="newPassword" required minlength="8">
+        </div>
+        <div class="form-group">
+          <label for="confirmNewPassword">Confirmar Nova Senha</label>
+          <input type="password" id="confirmNewPassword" required>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" data-close="passwordModal">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification Panel -->
+  <div class="notification-panel" id="notificationPanel">
+    <div class="notification-header">
+      <h3>Notificações</h3>
+      <button class="clear-all-btn" id="clearNotifications">Limpar</button>
+    </div>
+    <div class="notification-list" id="notificationList">
+      <div class="notification-item">
+        <span class="notification-icon">⚙️</span>
+        <div class="notification-content">
+          <p>Configure suas preferências</p>
+          <span class="notification-time">Agora</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

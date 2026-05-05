@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevFlow Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">DevFlow</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item" data-page="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a href="projects.html" class="nav-item" data-page="projects">
+          <span class="nav-icon">📁</span>
+          <span class="nav-text">Projects</span>
+        </a>
+        <a href="tasks.html" class="nav-item" data-page="tasks">
+          <span class="nav-icon">✅</span>
+          <span class="nav-text">Tasks</span>
+        </a>
+        <a href="settings.html" class="nav-item active" data-page="settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">Settings</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logoutBtn">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-text">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle">☰</button>
+          <h1 class="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="notification-btn" id="notificationBtn">
+            🔔
+            <span class="notification-badge">3</span>
+          </button>
+          <div class="user-info">
+            <span class="user-name">Dev User</span>
+            <div class="user-avatar">DU</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <div class="content">
+        <!-- Stats Cards -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon projects-icon">📁</div>
+            <div class="stat-info">
+              <span class="stat-value" id="projectsCount">0</span>
+              <span class="stat-label">Projetos Ativos</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon tasks-icon">✅</div>
+            <div class="stat-info">
+              <span class="stat-value" id="tasksCount">0</span>
+              <span class="stat-label">Tasks Pendentes</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon progress-icon">📈</div>
+            <div class="stat-info">
+              <span class="stat-value" id="progressValue">0%</span>
+              <span class="stat-label">Progresso Geral</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon completed-icon">🏆</div>
+            <div class="stat-info">
+              <span class="stat-value" id="completedCount">0</span>
+              <span class="stat-label">Concluídos</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="chart-section">
+          <div class="section-header">
+            <h2>Atividade Semanal</h2>
+          </div>
+          <div class="chart-container">
+            <div class="chart" id="chart">
+              <div class="chart-bar" style="--height: 40%;" data-day="Seg" data-value="4"></div>
+              <div class="chart-bar" style="--height: 70%;" data-day="Ter" data-value="7"></div>
+              <div class="chart-bar" style="--height: 55%;" data-day="Qua" data-value="5"></div>
+              <div class="chart-bar" style="--height: 85%;" data-day="Qui" data-value="8"></div>
+              <div class="chart-bar" style="--height: 60%;" data-day="Sex" data-value="6"></div>
+              <div class="chart-bar" style="--height: 30%;" data-day="Sáb" data-value="3"></div>
+              <div class="chart-bar" style="--height: 20%;" data-day="Dom" data-value="2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects and Tasks Grid -->
+        <div class="lists-grid">
+          <!-- Projects List -->
+          <section class="list-section">
+            <div class="section-header">
+              <h2>Projetos</h2>
+              <button class="add-btn" id="addProjectBtn">+ Novo</button>
+            </div>
+            <div class="list-container" id="projectsList">
+              <!-- Projects will be rendered here -->
+            </div>
+          </section>
+
+          <!-- Tasks List -->
+          <section class="list-section">
+            <div class="section-header">
+              <h2>Tarefas</h2>
+              <button class="add-btn" id="addTaskBtn">+ Nova</button>
+            </div>
+            <div class="list-container" id="tasksList">
+              <!-- Tasks will be rendered here -->
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Project Modal -->
+  <div class="modal" id="projectModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Novo Projeto</h3>
+        <button class="close-btn" data-close="projectModal">&times;</button>
+      </div>
+      <form id="projectForm">
+        <div class="form-group">
+          <label for="projectName">Nome do Projeto</label>
+          <input type="text" id="projectName" required placeholder="Ex: Website Redesign">
+        </div>
+        <div class="form-group">
+          <label for="projectStatus">Status</label>
+          <select id="projectStatus">
+            <option value="em-andamento">Em Andamento</option>
+            <option value="planejando">Planejando</option>
+            <option value="concluido">Concluído</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="projectProgress">Progresso (%)</label>
+          <input type="number" id="projectProgress" min="0" max="100" value="0">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" data-close="projectModal">Cancelar</button>
+          <button type="submit" class="btn-primary">Criar Projeto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Task Modal -->
+  <div class="modal" id="taskModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Nova Tarefa</h3>
+        <button class="close-btn" data-close="taskModal">&times;</button>
+      </div>
+      <form id="taskForm">
+        <div class="form-group">
+          <label for="taskName">Nome da Tarefa</label>
+          <input type="text" id="taskName" required placeholder="Ex: Implementar login">
+        </div>
+        <div class="form-group">
+          <label for="taskProject">Projeto</label>
+          <select id="taskProject">
+            <!-- Projects will be populated here -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="taskPriority">Prioridade</label>
+          <select id="taskPriority">
+            <option value="alta">Alta</option>
+            <option value="media">Média</option>
+            <option value="baixa">Baixa</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" data-close="taskModal">Cancelar</button>
+          <button type="submit" class="btn-primary">Criar Tarefa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification Panel -->
+  <div class="notification-panel" id="notificationPanel">
+    <div class="notification-header">
+      <h3>Notificações</h3>
+      <button class="clear-all-btn" id="clearNotifications">Limpar</button>
+    </div>
+    <div class="notification-list" id="notificationList">
+      <div class="notification-item">
+        <span class="notification-icon">🎉</span>
+        <div class="notification-content">
+          <p>Bem-vindo ao DevFlow!</p>
+          <span class="notification-time">Agora</span>
+        </div>
+      </div>
+      <div class="notification-item">
+        <span class="notification-icon">📁</span>
+        <div class="notification-content">
+          <p>Crie seu primeiro projeto</p>
+          <span class="notification-time">1 min atrás</span>
+        </div>
+      </div>
+      <div class="notification-item">
+        <span class="notification-icon">✅</span>
+        <div class="notification-content">
+          <p>Adicione tarefas aos projetos</p>
+          <span class="notification-time">2 min atrás</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevFlow - Tarefas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">DevFlow</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item" data-page="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a href="projects.html" class="nav-item" data-page="projects">
+          <span class="nav-icon">📁</span>
+          <span class="nav-text">Projects</span>
+        </a>
+        <a href="tasks.html" class="nav-item active" data-page="tasks">
+          <span class="nav-icon">✅</span>
+          <span class="nav-text">Tasks</span>
+        </a>
+        <a href="settings.html" class="nav-item" data-page="settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">Settings</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logoutBtn">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-text">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle">☰</button>
+          <h1 class="page-title">Tarefas</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchTasks" placeholder="Buscar tarefas...">
+          </div>
+          <button class="notification-btn" id="notificationBtn">
+            🔔
+            <span class="notification-badge">0</span>
+          </button>
+          <div class="user-info">
+            <span class="user-name">Dev User</span>
+            <div class="user-avatar">DU</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Tasks Content -->
+      <div class="content">
+        <!-- Tasks Header -->
+        <div class="page-header">
+          <div class="header-info">
+            <h2>Minhas Tarefas</h2>
+            <p class="header-description">Organize e acompanhe suas tarefas</p>
+          </div>
+          <div class="header-actions">
+            <select id="filterPriority" class="filter-select">
+              <option value="all">Todas prioridades</option>
+              <option value="alta">Alta</option>
+              <option value="media">Média</option>
+              <option value="baixa">Baixa</option>
+            </select>
+            <select id="filterProject" class="filter-select">
+              <option value="all">Todos projetos</option>
+            </select>
+            <button class="btn-primary" id="addTaskBtn">
+              <span>+</span> Nova Tarefa
+            </button>
+          </div>
+        </div>
+
+        <!-- Tasks Stats -->
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <span class="mini-stat-value" id="totalTasks">0</span>
+            <span class="mini-stat-label">Total</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-value" id="pendingTasks">0</span>
+            <span class="mini-stat-label">Pendentes</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-value" id="completedTasks">0</span>
+            <span class="mini-stat-label">Concluídas</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-value" id="highPriorityTasks">0</span>
+            <span class="mini-stat-label">Alta Prioridade</span>
+          </div>
+        </div>
+
+        <!-- Tasks View Toggle -->
+        <div class="view-toggle">
+          <button class="view-btn active" data-view="list" id="listViewBtn">
+            <span>☰</span> Lista
+          </button>
+          <button class="view-btn" data-view="kanban" id="kanbanViewBtn">
+            <span>◫</span> Kanban
+          </button>
+        </div>
+
+        <!-- Tasks List View -->
+        <div class="tasks-view" id="tasksListView">
+          <div class="tasks-list" id="tasksList">
+            <!-- Tasks will be rendered here -->
+          </div>
+        </div>
+
+        <!-- Tasks Kanban View -->
+        <div class="tasks-view hidden" id="tasksKanbanView">
+          <div class="kanban-board">
+            <div class="kanban-column">
+              <div class="kanban-header">
+                <span class="kanban-title">A Fazer</span>
+                <span class="kanban-count" id="todoCount">0</span>
+              </div>
+              <div class="kanban-tasks" id="todoTasks"></div>
+            </div>
+            <div class="kanban-column">
+              <div class="kanban-header">
+                <span class="kanban-title">Em Progresso</span>
+                <span class="kanban-count" id="inProgressCount">0</span>
+              </div>
+              <div class="kanban-tasks" id="inProgressTasks"></div>
+            </div>
+            <div class="kanban-column">
+              <div class="kanban-header">
+                <span class="kanban-title">Concluídas</span>
+                <span class="kanban-count" id="doneCount">0</span>
+              </div>
+              <div class="kanban-tasks" id="doneTasks"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add/Edit Task Modal -->
+  <div class="modal" id="taskModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="taskModalTitle">Nova Tarefa</h3>
+        <button class="close-btn" data-close="taskModal">&times;</button>
+      </div>
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        <div class="form-group">
+          <label for="taskName">Nome da Tarefa</label>
+          <input type="text" id="taskName" required placeholder="Ex: Implementar login">
+        </div>
+        <div class="form-group">
+          <label for="taskDescription">Descrição</label>
+          <textarea id="taskDescription" rows="2" placeholder="Detalhes da tarefa..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskProject">Projeto</label>
+            <select id="taskProject" required>
+              <!-- Projects will be populated here -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskPriority">Prioridade</label>
+            <select id="taskPriority">
+              <option value="baixa">Baixa</option>
+              <option value="media">Média</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskDueDate">Data de Entrega</label>
+            <input type="date" id="taskDueDate">
+          </div>
+          <div class="form-group">
+            <label for="taskStatus">Status</label>
+            <select id="taskStatus">
+              <option value="todo">A Fazer</option>
+              <option value="in-progress">Em Progresso</option>
+              <option value="done">Concluída</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" data-close="taskModal">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Tarefa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal" id="deleteTaskModal">
+    <div class="modal-content modal-sm">
+      <div class="modal-header">
+        <h3>Confirmar Exclusão</h3>
+        <button class="close-btn" data-close="deleteTaskModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="delete-warning">
+          <span class="warning-icon">⚠️</span>
+          <p>Tem certeza que deseja excluir esta tarefa?</p>
+          <p class="warning-text">Esta ação não pode ser desfeita.</p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" data-close="deleteTaskModal">Cancelar</button>
+        <button type="button" class="btn-danger" id="confirmDeleteTask">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Panel -->
+  <div class="notification-panel" id="notificationPanel">
+    <div class="notification-header">
+      <h3>Notificações</h3>
+      <button class="clear-all-btn" id="clearNotifications">Limpar</button>
+    </div>
+    <div class="notification-list" id="notificationList">
+      <div class="notification-item">
+        <span class="notification-icon">✅</span>
+        <div class="notification-content">
+          <p>Gerencie suas tarefas aqui</p>
+          <span class="notification-time">Agora</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="tasks.js"></script>
+</body>
+</html>
