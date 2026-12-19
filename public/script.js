@@ -130,19 +130,32 @@ const AppState = {
 // Funções de Renderização (UI)
 // ========================================
 
+// Liga um evento só se o elemento existir: o mesmo script roda em páginas
+// com elementos diferentes (dashboard, projetos, tarefas, configurações).
+const on = (id, event, handler) => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener(event, handler);
+};
+
 const UI = {
   // Atualizar estatísticas
   updateStats() {
     const stats = AppState.getStats();
-    document.getElementById('projectsCount').textContent = stats.activeProjects;
-    document.getElementById('tasksCount').textContent = stats.pendingTasks;
-    document.getElementById('progressValue').textContent = stats.totalProgress + '%';
-    document.getElementById('completedCount').textContent = stats.completedTasks;
+    // Os cartões de estatística só existem no dashboard; nas outras páginas, não faz nada.
+    const setText = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+    setText('projectsCount', stats.activeProjects);
+    setText('tasksCount', stats.pendingTasks);
+    setText('progressValue', stats.totalProgress + '%');
+    setText('completedCount', stats.completedTasks);
   },
   
   // Renderizar lista de projetos
   renderProjects() {
     const container = document.getElementById('projectsList');
+    if (!container) return;
     
     if (AppState.projects.length === 0) {
       container.innerHTML = `
@@ -182,6 +195,7 @@ const UI = {
   // Renderizar lista de tarefas
   renderTasks() {
     const container = document.getElementById('tasksList');
+    if (!container) return;
     
     if (AppState.tasks.length === 0) {
       container.innerHTML = `
@@ -221,6 +235,7 @@ const UI = {
   // Atualizar select de projetos no modal de tarefas
   updateProjectSelect() {
     const select = document.getElementById('taskProject');
+    if (!select) return;
     
     if (AppState.projects.length === 0) {
       select.innerHTML = '<option value="">Nenhum projeto disponível</option>';
@@ -468,7 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   
   // Logout
-  document.getElementById('logoutBtn').addEventListener('click', () => {
+  on('logoutBtn', 'click', () => {
     if (confirm('Deseja realmente sair?')) {
       alert('Você foi desconectado! (Simulação)');
     }
@@ -478,27 +493,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const notificationBtn = document.getElementById('notificationBtn');
   const notificationPanel = document.getElementById('notificationPanel');
   
-  notificationBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    notificationPanel.classList.toggle('active');
-  });
+  if (notificationBtn && notificationPanel) {
+    notificationBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notificationPanel.classList.toggle('active');
+    });
+    
+    document.addEventListener('click', (e) => {
+      if (!notificationPanel.contains(e.target) && e.target !== notificationBtn) {
+        notificationPanel.classList.remove('active');
+      }
+    });
+  }
   
-  document.addEventListener('click', (e) => {
-    if (!notificationPanel.contains(e.target) && e.target !== notificationBtn) {
-      notificationPanel.classList.remove('active');
-    }
-  });
-  
-  document.getElementById('clearNotifications').addEventListener('click', () => {
+  on('clearNotifications', 'click', () => {
     Actions.clearNotifications();
   });
   
   // Abrir Modais
-  document.getElementById('addProjectBtn').addEventListener('click', () => {
+  on('addProjectBtn', 'click', () => {
     Modals.open('projectModal');
   });
   
-  document.getElementById('addTaskBtn').addEventListener('click', () => {
+  on('addTaskBtn', 'click', () => {
     UI.updateProjectSelect();
     Modals.open('taskModal');
   });
@@ -520,7 +537,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   
   // Form de Projeto
-  document.getElementById('projectForm').addEventListener('submit', (e) => {
+  on('projectForm', 'submit', (e) => {
     e.preventDefault();
     
     const name = document.getElementById('projectName').value.trim();
@@ -534,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   
   // Form de Tarefa
-  document.getElementById('taskForm').addEventListener('submit', (e) => {
+  on('taskForm', 'submit', (e) => {
     e.preventDefault();
     
     const name = document.getElementById('taskName').value.trim();
